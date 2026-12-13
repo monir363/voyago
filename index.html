@@ -167,7 +167,11 @@
           return { ok: r.ok, status: r.status, text: txt };
         }
 
-        async function initPay() {
+        async function initPay(){
+  if(!window.Pi){ statusEl.textContent = "Open in Pi Browser"; return; }
+  statusEl.textContent = "Ready to pay with Pi";
+  btn.disabled = false;
+
           const userEl = document.getElementById('usernameDisplay');
           const statusEl = document.getElementById('statusDisplay');
           const btn = document.getElementById('payBtn');
@@ -189,7 +193,8 @@
             statusEl.textContent = "Ready";
 
             btn.onclick = async () => {
-              try {
+              try {  
+                let auth = await window.Pi.authenticate(['username','payments'], onIncompletePaymentFound
                 statusEl.textContent = "Creating payment...";
                 const paymentData = {
                   amount: 1.0,
